@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Event Desk</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<style>
+:root{color-scheme:light;--bg:#f3f8f6;--panel:#fff;--ink:#12211f;--mute:#566966;--line:#dbe7e4;--go:#0b7d5a;--side:#0b2f33;--focus:#0b7d5a}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif}.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);color:#cfe6e1;padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}aside b{font-size:20px;color:#fff;padding:0 12px 16px}aside button,aside a{display:block;width:100%;min-height:46px;padding:0 12px;border-radius:12px;text-align:left;font-weight:600}aside button:hover{background:#ffffff12}aside [aria-current=true]{background:#13a67a;color:#062019}aside a{font-size:15px;font-weight:400;line-height:46px}aside .low{margin-top:auto;font-weight:400;font-size:15px}
+main{padding:26px 30px 50px;max-width:1240px}.head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px}h1{font-size:32px;letter-spacing:-.03em;margin-right:auto}h2{font-size:18px;letter-spacing:-.01em}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;background:var(--go);color:#fff;font-weight:700}.btn.quiet{background:var(--panel);color:var(--ink);border:1px solid var(--line)}.btn.sm{min-height:38px;padding:0 13px;font-size:15px}
+.k{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}.k div,.p{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px}.k span{color:var(--mute);font-size:15px}.k b{display:block;font-size:34px;letter-spacing:-.03em;line-height:1.15}
+.g{display:grid;grid-template-columns:1.400fr 1fr;gap:16px}.bars{display:flex;align-items:flex-end;gap:8px;height:190px;margin-top:26px;border-bottom:1px solid #b9cbc6}.bars div{flex:1;height:100%;display:flex;align-items:flex-end}.bars i{display:block;width:100%;max-width:46px;margin:auto auto 0;background:var(--go);border-radius:4px 4px 0 0;min-height:2px}.bars div:hover i{background:#0fa377}.ax{display:flex;gap:8px;font-size:13px;color:var(--mute);text-align:center;margin-top:6px}.ax span{flex:1}
+.ev li{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}.ev li:first-child{border:0}.cal{background:#dff3ec;border-radius:12px;text-align:center;font-size:13px;padding:5px 0;line-height:1.25}.cal b{display:block;font-size:20px}.fill{height:7px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}.fill i{display:block;height:100%;background:var(--go)}small{color:var(--mute);font-size:14px}.act{display:flex;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:14px;font-weight:700;border-radius:8px;padding:2px 10px;background:#e6edeb;color:#41524f}.tag.in{background:#d3f1e4;color:#075a40}.tag.live{background:#13a67a;color:#062019}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:14px;color:var(--mute);font-weight:600}td,th{padding:11px 10px 11px 0;border-bottom:1px solid var(--line)}td code,.code{font:700 15px ui-monospace,Menlo,monospace;letter-spacing:.06em}
+input,select{border:1px solid #bfd1cc;border-radius:12px;background:#fff}.fl{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}.fl>*{flex:1 1 200px;width:auto}
+.scan{display:grid;grid-template-columns:1fr 1fr;gap:16px}.scan input{font:700 28px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;text-align:center;min-height:70px;margin-bottom:12px}.res{border-radius:14px;padding:16px;margin-top:14px;font-weight:600;background:#e6edeb}.res.ok{background:#d3f1e4;color:#075a40}.res.no{background:#fbe1e1;color:#8c1f20}.big{font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.big small{letter-spacing:0}.pub{max-width:560px}.ticket{border:2px dashed var(--go);border-radius:18px;padding:22px;text-align:center;margin-top:14px}.ticket .code{display:block;font-size:34px;margin:8px 0}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;flex-direction:row;overflow-x:auto;align-items:center;padding:10px}aside b{padding:0 8px;flex:none}aside button,aside a{width:auto;flex:none}aside .low{margin:0}main{padding:18px 16px 40px}.k{grid-template-columns:1fr 1fr;gap:10px}.g,.scan{grid-template-columns:minmax(0,1fr)}.k div,.p{padding:15px}.ev li{grid-template-columns:52px 1fr}.ev .act{grid-column:2}.hide{display:none}}
+</style>
+</head>
+<body>
+<div class="app"><aside><b>Event Desk</b><div id="nav" style="display:contents"></div><a class="back" href="../../index.html#work">Portfolio</a><button class="low" id="reset">Reset sample data</button></aside><main id="view"></main></div>
+<script src="../kit.js"></script>
+<script>
+{
+const KEY = 'event-desk', FIRST = 'Asha Dev Meera Kabir Nisha Rohan Zoya Arjun Tara Imran Leela Vikram Sana Aman Pooja Neil'.split(' '), LAST = 'Rao Mehta Nair Khan Das Iyer Shah Bose Gill Roy'.split(' ');
+const CODES = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O or 1/I, so a code can be read out loud
+const code = (r = Math.random) => Array.from({ length: 6 }, () => CODES[Math.floor(r() * CODES.length)]).join('');
+const seed = () => {
+  const r = rng(42), events = [['Campus Hack Night', -38, 'Block C, Hall 2', 60], ['Design Meetup', -17, 'City Library', 40], ['Robotics Open Day', -5, 'Main Auditorium', 80], ['Code for Good', 0, 'Innovation Lab', 50], ['Winter Music Evening', 9, 'Open Theatre', 120], ['Startup Fair', 23, 'Sports Hall', 90]].map(([name, d, place, cap], i) => ({ id: 'e' + i, name, date: plus(TODAY, d), place, cap }));
+  const guests = events.flatMap((e, i) => Array.from({ length: [52, 36, 71, 43, 58, 21][i] }, (_, k) => { const f = FIRST[Math.floor(r() * 16)], l = LAST[Math.floor(r() * 10)], at = plus(e.date, -Math.floor(r() * 24) - 1); return { id: `g${i}-${k}`, event: e.id, name: `${f} ${l}`, email: `${f}.${l}${k}@example.com`.toLowerCase(), code: code(r), at: at > TODAY ? plus(TODAY, -Math.floor(r() * 10)) : at, in: i < 3 ? r() < .84 : i === 3 ? r() < .4 : false }; }));
+  return { events, guests };
+};
+let s = load(KEY, seed), view = 'Dashboard', q = '', only = '', more = 25, gate = '';
+const keep = () => save(KEY, s), of = id => s.guests.filter(g => g.event === id), ev = id => s.events.find(e => e.id === id);
+const status = e => e.date < TODAY ? 'Done' : e.date === TODAY ? 'Today' : 'Planned', byDate = () => [...s.events].sort((a, b) => a.date < b.date ? -1 : 1);
+const row = (e, act = '') => { const n = of(e.id).length, st = status(e); return `<li><div class="cal"><b>${day(e.date).getDate()}</b>${show(e.date, { month: 'short' })}</div><div><b>${esc(e.name)}</b> <span class="tag ${st === 'Today' ? 'live' : ''}">${st}</span><br><small>${esc(e.place)}, ${n} of ${e.cap} places taken</small><div class="fill"><i style="width:${Math.min(100, n / e.cap * 100)}%"></i></div></div><div class="act">${act}</div></li>`; };
+
+const VIEWS = {
+  Dashboard() {
+    const inn = s.guests.filter(g => g.in).length, past = s.guests.filter(g => ev(g.event).date <= TODAY).length;
+    const weeks = Array.from({ length: 8 }, (_, i) => { const from = plus(TODAY, (i - 8) * 7 + 1), to = plus(from, 6); return { from, to, n: s.guests.filter(g => g.at >= from && g.at <= to).length }; }), max = Math.max(1, ...weeks.map(w => w.n));
+    const next = byDate().filter(e => e.date >= TODAY);
+    return `<div class="head"><h1>Dashboard</h1><button class="btn" data-edit="">New event</button></div>
+      <div class="k"><div><span>Events</span><b>${s.events.length}</b></div><div><span>Guests signed up</span><b>${s.guests.length}</b></div><div><span>Checked in</span><b>${inn}</b></div><div><span>Turned up</span><b>${past ? Math.round(inn / past * 100) : 0}%</b></div></div>
+      <div class="g"><section class="p"><h2>Sign-ups per week, last 8 weeks</h2><div class="bars">${weeks.map(w => `<div tabindex="0" data-tip="${show(w.from)} to ${show(w.to)}\n${w.n} sign-ups"><i style="height:${w.n / max * 100}%"></i></div>`).join('')}</div><div class="ax">${weeks.map(w => `<span>${show(w.from)}</span>`).join('')}</div></section>
+      <section class="p"><h2>Coming up</h2><ul class="ev">${next.map(e => row(e)).join('') || '<li style="display:block"><small>Nothing planned. Add an event to open sign-ups.</small></li>'}</ul></section></div>`;
+  },
+  Events: () => `<div class="head"><h1>Events</h1><button class="btn" data-edit="">New event</button></div><section class="p"><ul class="ev">${byDate().map(e => row(e, `<button class="btn quiet sm" data-edit="${e.id}">Edit</button><button class="btn quiet sm" data-del="${e.id}">Delete</button>`)).join('') || '<li style="display:block">No events yet.</li>'}</ul></section>`,
+  Guests() {
+    const out = s.guests.filter(g => (!only || g.event === only) && (g.name + g.email + g.code).toLowerCase().includes(q.toLowerCase())).sort((a, b) => a.at < b.at ? 1 : -1);
+    return `<div class="head"><h1>Guests</h1></div><div class="fl"><input id="q" type="search" placeholder="Name, email or code" aria-label="Search guests" value="${esc(q)}"><select id="only" aria-label="Event"><option value="">All events</option>${byDate().map(e => `<option value="${e.id}" ${e.id === only ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}</select></div>
+      <section class="p"><p><b>${out.length}</b> ${out.length === 1 ? 'guest' : 'guests'}</p><table><thead><tr><th>Name</th><th class="hide">Event</th><th class="hide">Signed up</th><th>Code</th><th>Status</th></tr></thead><tbody>${out.slice(0, more).map(g => `<tr><td><b>${esc(g.name)}</b><br><small>${esc(g.email)}</small></td><td class="hide">${esc(ev(g.event).name)}</td><td class="hide">${show(g.at)}</td><td><code>${g.code}</code></td><td><span class="tag ${g.in ? 'in' : ''}">${g.in ? 'Checked in' : 'Expected'}</span></td></tr>`).join('')}</tbody></table>${out.length > more ? '<p style="margin-top:14px"><button class="btn quiet" data-more>Show more</button></p>' : ''}</section>`;
+  },
+  'Check-in'() {
+    const opts = byDate(); gate = ev(gate) ? gate : (opts.find(e => e.date >= TODAY) || opts[0])?.id; if (!gate) return '<h1>Check-in</h1><p>Add an event first.</p>';
+    const all = of(gate), inn = all.filter(g => g.in), wait = all.filter(g => !g.in);
+    return `<div class="head"><h1>Check-in</h1></div><div class="scan"><section class="p"><label for="gate" style="margin-top:0">Event</label><select id="gate">${opts.map(e => `<option value="${e.id}" ${e.id === gate ? 'selected' : ''}>${esc(e.name)}, ${show(e.date)}</option>`).join('')}</select><form id="scan"><label for="code">Ticket code</label><input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn">Check in</button></form><div id="res" role="status"></div></section>
+      <section class="p"><p class="big">${inn.length} <small>of ${all.length} here</small></p><div class="fill" style="margin:10px 0 16px"><i style="width:${all.length ? inn.length / all.length * 100 : 0}%"></i></div><h2>Still expected</h2><ul>${wait.slice(0, 6).map(g => `<li style="display:flex;justify-content:space-between;align-items:center;padding:7px 0"><span>${esc(g.name)} <small class="code">${g.code}</small></span><button class="btn quiet sm" data-in="${g.code}">Check in</button></li>`).join('') || '<li><small>Everyone is here.</small></li>'}</ul></section></div>`;
+  },
+  'Sign-up page'() { const open = byDate().filter(e => e.date >= TODAY && of(e.id).length < e.cap); return `<div class="pub"><div class="head"><h1>Save your place</h1></div><section class="p">${open.length ? `<form id="join" novalidate><label for="je" style="margin-top:0">Event</label><select id="je">${open.map(e => `<option value="${e.id}">${esc(e.name)}, ${show(e.date)} (${e.cap - of(e.id).length} left)</option>`).join('')}</select><label for="jn">Your name</label><input id="jn" autocomplete="name"><label for="jm">Email</label><input id="jm" type="email" autocomplete="email"><p class="err" role="alert"></p><button class="btn">Get my ticket</button></form><div id="ticket"></div>` : 'No events are open for sign-up right now.'}</section></div>`; },
+};
+function draw() { $('#nav').innerHTML = Object.keys(VIEWS).map(v => `<button data-view="${v}" aria-current="${v === view}">${v}</button>`).join(''); $('#view').innerHTML = VIEWS[view](); }
+
+function edit(id) {
+  const e = ev(id) || { name: '', date: plus(TODAY, 7), place: '', cap: 50 };
+  const d = modal(`<h2>${id ? 'Edit event' : 'New event'}</h2><form novalidate><label for="n">Name</label><input id="n" value="${esc(e.name)}"><label for="d">Date</label><input id="d" type="date" value="${e.date}"><label for="p">Place</label><input id="p" value="${esc(e.place)}"><label for="c">Places</label><input id="c" type="number" min="1" value="${e.cap}"><p class="err" role="alert"></p><button class="btn">${id ? 'Save changes' : 'Add event'}</button></form>`);
+  $('form', d).onsubmit = x => {
+    x.preventDefault(); const v = i => $(i, d).value.trim(), cap = +v('#c'), taken = id ? of(id).length : 0;
+    const bad = !v('#n') ? 'Give the event a name.' : !v('#d') ? 'Pick a date.' : !v('#p') ? 'Add a place.' : !(Number.isInteger(cap) && cap > 0) ? 'Places must be a whole number above zero.' : cap < taken ? `${taken} people already have a ticket, so places cannot go below that.` : '';
+    if (bad) return $('.err', d).textContent = bad;
+    const nu = { id: id || uid(), name: v('#n'), date: v('#d'), place: v('#p'), cap }; id ? Object.assign(e, nu) : s.events.push(nu); keep(); d.close(); draw(); toast(id ? 'Changes saved' : 'Event added');
+  };
+}
+function checkIn(c) {
+  c = c.trim().toUpperCase(); const g = s.guests.find(g => g.code === c); let ok = false, msg;
+  if (!g) msg = `No ticket has the code ${esc(c) || 'you entered'}.`; else if (g.event !== gate) msg = `${esc(g.name)} has a ticket for ${esc(ev(g.event).name)}, not this event.`; else if (g.in) msg = `${esc(g.name)} is already checked in.`; else { g.in = true; keep(); ok = true; msg = `Welcome, ${esc(g.name)}.`; }
+  draw(); $('#res').innerHTML = `<div class="res ${ok ? 'ok' : 'no'}">${msg}</div>`; $('#code').focus();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.view) { view = d.view; more = 25; draw(); scrollTo(0, 0); } else if (d.edit !== undefined) edit(d.edit); else if (d.more !== undefined) { more += 25; draw(); } else if (d.in) checkIn(d.in);
+  else if (d.del) { const n = of(d.del).length; ask(`Delete ${ev(d.del).name}${n ? ` and its ${n} tickets` : ''}?`, 'Delete event', () => { s.events = s.events.filter(x => x.id !== d.del); s.guests = s.guests.filter(g => g.event !== d.del); if (only === d.del) only = ''; keep(); draw(); }); }
+});
+document.addEventListener('input', e => { if (e.target.id === 'q') { q = e.target.value; const at = e.target.selectionStart; draw(); $('#q').focus(); $('#q').setSelectionRange(at, at); } });
+document.addEventListener('change', e => { if (e.target.id === 'only') { only = e.target.value; draw(); } if (e.target.id === 'gate') { gate = e.target.value; draw(); } });
+document.addEventListener('submit', e => {
+  if (e.target.id === 'scan') { e.preventDefault(); checkIn($('#code').value); }
+  if (e.target.id === 'join') {
+    e.preventDefault(); const id = $('#je').value, name = $('#jn').value.trim(), email = $('#jm').value.trim().toLowerCase();
+    const bad = !name ? 'Add your name.' : !/^\S+@\S+\.\S+$/.test(email) ? 'Enter an email like name@site.com.' : of(id).some(g => g.email === email) ? 'That email already has a ticket for this event.' : of(id).length >= ev(id).cap ? 'This event just filled up.' : '';
+    if (bad) return $('#join .err').textContent = bad;
+    let c; do c = code(); while (s.guests.some(g => g.code === c));
+    s.guests.push({ id: uid(), event: id, name, email, code: c, at: TODAY, in: false }); keep(); draw();
+    $('#ticket').innerHTML = `<div class="ticket">${esc(name)}, you are in.<span class="code">${c}</span><small>Show this code at ${esc(ev(id).name)} on ${show(id && ev(id).date)}.</small></div>`;
+  }
+});
+$('#reset').onclick = () => ask('Replace everything with the sample data?', 'Reset', () => { s = seed(); keep(); only = gate = q = ''; draw(); });
+draw();
+}
+</script>
+</body>
+</html>

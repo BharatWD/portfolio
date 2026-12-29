@@ -1,4 +1,4 @@
-// Illustrations drawn in code: the mascot, portraits, flag and project covers.
+// Illustrations drawn in code: the mascot, portraits, and flag.
 
 // Outline icons ("~") are stroked, brand icons are filled.
 const icon = n => {
@@ -51,33 +51,4 @@ const PORTRAITS = [
   `<rect width="400" height="560" fill="#9fb7d9"/><path d="M-20 400L110 150 210 330 290 200 430 400z" fill="#5d7aa8"/><path d="M110 150l-34 66 24-10 14 20 18-22 16 8zM290 200l-28 46 20-8 12 16 14-18 14 8z" fill="#fff"/><path d="M0 390q110-46 210-10t190-10v190H0z" fill="#f3f7ff"/>${(() => { const r = seeded(31); let s = ''; for (let i = 0; i < 60; i++) s += `<circle cx="${r() * 400}" cy="${r() * 560}" r="${1 + r() * 3}" fill="#fff" opacity="${.4 + r() * .6}"/>`; return s; })()}`,
 ].map((bg, i) => `<svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated portrait ${i + 1}">${bg}<svg x="42" y="168" width="316" height="500" viewBox="0 0 120 190">${mascot(['stand', 'wave', 'hold', 'stand'][i]).replace(/<svg[^>]*>|<\/svg>/g, '')}</svg></svg>`);
 
-// ── Project covers. 1em = 1/64 of the cover width. ──
-const plant = (leaf, pot, kind) => `<svg viewBox="0 0 80 80">${[
-  `<path d="M40 54C22 52 14 36 16 22c14 0 24 12 24 32zM40 54c18-2 26-18 24-32-14 0-24 12-24 32zM40 54c-9-14-9-30 0-42 9 12 9 28 0 42z" fill="${leaf}"/>`,
-  `<path d="M32 54q-6-26-14-34 14 4 20 34zM38 54q-2-30 2-44 6 14 4 44zM46 54q4-24 18-30-6 14-12 30z" fill="${leaf}"/>`,
-  `<rect x="31" y="18" width="18" height="38" rx="9" fill="${leaf}"/><path d="M31 42h-6a5 5 0 0 1-5-5v-6M49 36h6a5 5 0 0 0 5-5v-5" stroke="${leaf}" stroke-width="7" fill="none" stroke-linecap="round"/>`,
-][kind]}<path d="M26 52h28l-4 22H30z" fill="${pot}"/><path d="M24 50h32v7H24z" fill="${pot}"/></svg>`;
-const G = ['#2f8f57', '#57a639', '#1f7a5c', '#7cb342'], P = ['#e07a4f', '#f2b84b', '#5b7fdb', '#d9577a'];
-const ic = n => `<i>${icon(n)}</i>`;
-
-const COVERS = {
-  shop: `<div class="c shop"><header><b>${ic('leaf')}Leafline</b><nav>Home&ensp; Indoor&ensp; Outdoor&ensp; Pots&ensp; Care</nav><span>${ic('search')}${ic('heart')}${ic('shopping-cart')}</span></header>
-    <h4>Popular <u>Categories</u></h4><p>Find a plant that suits your light</p>
-    <div class="cats">${['Succulents', 'Tall', 'Leafy', 'Hanging', 'Pots', 'Gifts'].map((t, i) => `<div style="background:${['#dcefe0', '#fdeacb', '#dfe8fb', '#fbdfe3', '#e8f3cf', '#d6efec'][i]}">${plant(G[i % 4], P[(i + 1) % 4], [2, 1, 0][i % 3])}<b>${t}</b></div>`).join('')}</div>
-    <div class="feat"><h4>New <u>Arrivals</u></h4><p>Fresh from the nursery this week</p><div>${[0, 1, 2, 3].map(i => `<div>${plant(G[(i + 1) % 4], P[i], i % 3)}<em style="background:${['#f0525f', '#22b8a5', '#f2b21b', '#f0525f'][i]}">${['New', 'Hot', 'Sale', 'New'][i]}</em></div>`).join('')}</div></div></div>`,
-  notes: `<div class="c notes"><header><b>LAYOUT NOTES</b><nav><b>Learn</b><span>Tools</span><span>Laws</span></nav><span>4 of 9 done</span></header>
-    <div class="prog"><div><b>Your progress</b><p>Read a lesson, try the example, then mark it done.</p></div><div class="pb"><i></i></div></div>
-    <em>Nine short lessons</em><h4>Layout, from A to Z</h4><p class="s">Change the example and see why spacing, size and contrast work.</p>
-    <section><header><b>4</b>Space and grouping<span>Mark as done</span></header><div><div><b style="color:#1556c9">Close together</b><p>Items that sit near each other read as one group.</p><q><i></i><i></i><i></i></q></div><div><b style="color:#b8327a">Far apart</b><p>A wide gap tells the eye that a new idea starts.</p><q class="w"><i></i><i></i><i></i></q></div></div></section></div>`,
-  desk: `<div class="c desk"><div class="win"><aside><b>${ic('ticket')}Event Desk</b><span class="on">Dashboard</span><span>All events</span><span>Guests</span><span>Check-in</span><span>Settings</span><small>Admin</small></aside>
-    <div class="m"><header><b>Dashboard</b><span class="btn">+ New event</span></header>
-    <div class="k">${[['calendar', 'Events', '12', '#10b981'], ['users', 'Guests', '480', '#3b82f6'], ['ticket', 'Sign-ups', '512', '#f59e0b'], ['check', 'Checked in', '365', '#a855f7']].map(k => `<div><i style="background:${k[3]}22;color:${k[3]}">${icon(k[0])}</i><p>${k[1]}<b>${k[2]}</b></p></div>`).join('')}</div>
-    <div class="g"><div><b>Event status</b><div class="dn"><i></i><p>● Done 7<br>● Live 2<br>● Planned 3</p></div></div><div><b>Sign-ups by week</b><div class="bs">${[34, 52, 40, 68, 80, 62, 92].map(h => `<i style="height:${h}%"></i>`).join('')}</div></div></div></div></div></div>`,
-  leave: `<div class="c leave"><div><small>TEAM PROJECT 2 · JUL 2026</small><h4>Leave<br>Planner</h4><p>Ask, approve and see it on one calendar</p><span>Vue.js</span><span>Laravel</span><span>MySQL</span><span>REST API</span></div>
-    <div class="cal"><header><b>July 2026</b>Leave calendar</header><div>${Array.from({ length: 35 }, (_, i) => `<i class="${i < 3 || i > 33 ? 'n' : [8, 9, 19].includes(i) ? 'a' : [16, 24, 25].includes(i) ? 'p' : ''}"></i>`).join('')}</div><footer><u class="a"></u>Approved <u class="p"></u>Pending</footer></div></div>`,
-  handy: `<div class="c handy"><small>TEAM PROJECT 1 · MAR – APR 2026</small><h4>Handy</h4><p>Home repair booking</p><div><span>React</span><span>Node.js</span><span>MySQL</span><span>Redis</span></div><i>${icon('wrench')}</i></div>`,
-  spend: `<div class="c spend"><aside><b>Spendwise</b><div>${AVATAR}</div><small>Welcome back</small><span class="on">Dashboard</span><span>Transactions</span><span>Budgets</span><span>Savings goals</span></aside>
-    <div class="m"><div class="k">${[['Balance', '₹84,200', '#e8eaf2'], ['Income', '₹52,000', '#34d399'], ['Spent', '₹31,450', '#fb7185'], ['Saved', '39%', '#60a5fa']].map(k => `<div><small>${k[0]}</small><b style="color:${k[2]}">${k[1]}</b></div>`).join('')}</div>
-    <div class="g"><div><b>By category</b><i class="pie"></i></div><div><b>By month</b><div class="bs">${[[60, 40], [72, 52], [66, 38], [80, 60], [74, 44], [90, 55]].map(p => `<span><i style="height:${p[0]}%"></i><i style="height:${p[1]}%"></i></span>`).join('')}</div></div></div></div></div>`,
-};
-const cover = p => `<div class="cover">${COVERS[p.cover] || `<img src="${p.cover}" alt="">`}</div>`;
+const cover = p => `<div class="cover"><img src="${p.cover}" alt=""></div>`;

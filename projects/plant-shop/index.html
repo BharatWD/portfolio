@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leafline plant shop</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<style>
+:root{color-scheme:light dark;--panel:light-dark(#fff,#16241b);--bg:light-dark(#fff,#0d1711);--ink:light-dark(#17251c,#e8f3ea);--mute:light-dark(#5a6a60,#9db3a4);--tint:light-dark(#e9f6ec,#14261b);--line:light-dark(#dbe7de,#26392d);--go:light-dark(#1f7a45,#3fae6d);--on:light-dark(#fff,#08140c);--focus:#2f9a5c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+.w{width:min(1120px,100% - 36px);margin:auto}h1,h2,h3{line-height:1.1;letter-spacing:-.02em}
+.top{background:var(--tint)}header{display:flex;align-items:center;gap:20px;padding:16px 0}.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;color:var(--go);margin-right:auto}.logo svg{width:28px}.back{font-size:15px;color:var(--mute)}
+.ico{position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line)}.ico svg{width:21px}.ico b{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:#d9435a;color:#fff;font-size:13px;line-height:22px;padding:0 5px}
+.hero{text-align:center;padding:26px 0 40px}h1{font-size:clamp(34px,5.4vw,56px);font-weight:800}h1 span{color:var(--go)}.hero p{color:var(--mute);font-size:18px;margin:10px 0 28px}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}.cats button{border-radius:18px;padding:14px 8px 12px;font-weight:700;font-size:15px;color:#17251c;border:3px solid #0000;transition:transform .25s}.cats button:hover{transform:translateY(-4px)}.cats [aria-pressed=true]{border-color:var(--go)}.cats svg{width:min(104px,100%);margin:auto}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:28px 0 20px}.bar h2{font-size:26px;margin-right:auto}.bar>input,.bar>select{width:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.bar>input{flex:0 1 230px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;padding-bottom:60px}.card{position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column}.card .pic{width:100%;background:var(--tint);padding:18px}.pic svg{width:150px;margin:auto;transition:transform .4s}.card:hover .pic svg{transform:scale(1.07) rotate(-2deg)}.card>div{padding:14px 16px 16px;display:grid;gap:4px;flex:1}.card h3{font-size:18px}.card p{color:var(--mute);font-size:14.500px}.card footer{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.card footer b{font-size:19px}
+.like{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:var(--panel);display:grid;place-items:center}.like svg{width:21px;fill:none;stroke:currentColor}.like[aria-pressed=true]{color:#d9435a}.like[aria-pressed=true] svg{fill:currentColor}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;background:var(--go);color:var(--on);font-weight:700}.btn:hover{filter:brightness(1.08)}.btn.quiet{background:none;border:1px solid var(--line);color:var(--ink)}.empty{grid-column:1/-1;text-align:center;padding:50px 0;color:var(--mute)}
+dialog input{border:1px solid var(--line);border-radius:12px;background:var(--bg)}dialog h2{font-size:26px}.drawer{margin:0 0 0 auto;height:100%;max-height:100%;width:min(430px,100%);border-radius:24px 0 0 24px;display:flex;flex-direction:column}.drawer:not([open]){display:none}.drawer[open]{animation:slide .35s cubic-bezier(.22,1,.36,1)}@keyframes slide{from{transform:translateX(100%)}}.drawer .x{position:absolute;right:20px;top:26px}
+.items{flex:1;overflow:auto;margin:16px 0}.items li{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.items svg{width:62px;background:var(--tint);border-radius:12px;padding:5px;flex:none}.items div{flex:1}.qty{display:flex;align-items:center;gap:4px}.qty button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);font-size:18px}.qty span{width:26px;text-align:center;font-weight:700}
+.sum{display:grid;gap:6px}.sum p{display:flex;justify-content:space-between}.sum p:last-of-type{font-size:20px;font-weight:800}.ship{height:7px;border-radius:4px;background:var(--tint);overflow:hidden}.ship i{display:block;height:100%;background:var(--go);transition:width .4s}small{color:var(--mute);font-size:14px}
+.info{display:grid;grid-template-columns:180px 1fr;gap:22px;align-items:center}.info .pic{background:var(--tint);border-radius:16px;padding:14px}.info dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0;font-size:15px}.info dt{color:var(--mute)}.info dd{margin:0;font-weight:600}
+.foot{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:14px}
+@media(max-width:700px){.cats{grid-template-columns:repeat(3,1fr)}#list{grid-template-columns:1fr 1fr;gap:12px}.card .pic{padding:12px}.pic svg{width:110px}.card footer{flex-wrap:wrap;gap:8px}.info{grid-template-columns:1fr}.bar h2{width:100%}.bar>*{flex:1 1 140px}header{gap:10px}.back{display:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w">
+  <header><span class="logo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 3C9 3 4 8 4 14c0 2 .6 3.600 1.500 5C8 13 12 10 16 9c-4 2.500-7 6-8.500 11 6.500 1.500 12.500-3 12.500-17z"/></svg>Leafline</span>
+    <a class="back" href="../../index.html#work">Portfolio</a>
+    <button class="ico" id="theme" aria-label="Switch light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    <button class="ico" id="cart" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.500"/><circle cx="18" cy="20" r="1.500"/><path d="M2 3h3l2.700 12h11L21 7H6"/></svg><b id="count" hidden></b></button></header>
+  <div class="hero"><h1>Find a plant that <span>suits your light</span></h1><p>Pick a type, or tell us how bright your room is.</p><div class="cats" id="cats"></div></div>
+</div></div>
+<main class="w">
+  <div class="bar"><h2 id="found" aria-live="polite"></h2><input id="q" type="search" placeholder="Search plants" aria-label="Search plants">
+    <select id="light" aria-label="Room light"><option value="">Any light</option><option>Low</option><option>Medium</option><option>Bright</option></select>
+    <select id="sort" aria-label="Sort"><option value="">Featured</option><option value="up">Price, low to high</option><option value="down">Price, high to low</option></select></div>
+  <div id="list"></div>
+</main>
+<div class="foot"><div class="w">A demo shop. No real orders or payments. Your cart is saved in this browser.</div></div>
+<script src="../kit.js"></script>
+<script>
+{
+const art = (k, leaf, pot) => `<svg viewBox="0 0 100 110" aria-hidden="true">${[
+  `<path d="M50 74C26 72 16 50 18 30c20 0 32 18 32 44zM50 74c24-2 34-24 32-44-20 0-32 18-32 44z" fill="${leaf}"/><path d="M50 74C38 54 38 30 50 12c12 18 12 42 0 62z" fill="${leaf}" style="filter:brightness(1.18)"/><path d="M50 74V24" stroke="#fff5" stroke-width="2"/>`,
+  `<path d="M41 74q-6-36-20-50 20 6 27 50zM59 74q6-36 20-50-20 6-27 50z" fill="${leaf}"/><path d="M45 74q-4-42 5-64 9 22 5 64z" fill="${leaf}" style="filter:brightness(1.2)"/><path d="M50 72V24" stroke="#f6e58d" stroke-width="2" opacity=".7"/>`,
+  `<rect x="38" y="16" width="24" height="60" rx="12" fill="${leaf}"/><path d="M38 56h-8a7 7 0 0 1-7-7V38M62 48h8a7 7 0 0 0 7-7v-9" stroke="${leaf}" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M45 22v48M50 20v52M55 22v48" stroke="#fff5" stroke-width="1.500" stroke-dasharray="2 5"/><circle cx="50" cy="15" r="6" fill="#f472a8"/>`,
+  `<path d="M30 72C10 70 12 92 16 102M40 72C26 74 30 94 28 104M70 72c20-2 18 20 14 30M60 72c14 2 10 22 12 32" stroke="${leaf}" stroke-width="3" fill="none"/><g fill="${leaf}">${[[14, 82], [17, 96], [29, 86], [28, 102], [86, 82], [83, 96], [71, 86], [72, 102], [36, 66], [50, 60], [64, 66], [43, 56], [57, 56]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="6" transform="rotate(${x < 50 ? -30 : 30} ${x} ${y})"/>`).join('')}</g>`,
+  `<path d="M50 74V34M50 60q-18 0-22-14 18-2 22 14zM50 66q18 0 22-14-18-2-22 14z" stroke="${leaf}" stroke-width="3" fill="${leaf}"/><g fill="#f28bb3">${[0, 60, 120, 180, 240, 300].map(a => `<ellipse cx="50" cy="17" rx="8" ry="12" transform="rotate(${a} 50 28)"/>`).join('')}</g><circle cx="50" cy="28" r="7" fill="#ffd166"/>`,
+  `<path d="M50 74q-2-20-22-26M50 74q2-24 24-32M50 74V34" stroke="${leaf}" stroke-width="3" fill="none"/><path d="M30 58C10 56 8 36 16 26l10 9-2-13c14 0 22 14 18 30l-9-6zM70 52C90 50 94 30 86 20l-9 9 1-13C64 16 56 30 60 46l9-6zM50 42C36 36 36 18 46 6l4 11 4-11c10 12 10 30-4 36z" fill="${leaf}"/>`,
+][k]}<path d="M30 72h40l-6 34H36z" fill="${pot}"/><path d="M27 69h46v10H27z" fill="${pot}" style="filter:brightness(1.12)"/></svg>`;
+const PLANTS = [
+  ['Monstera', 'Leafy', 899, 'Medium', 'Large', 'Once a week', 5, '#2f8f57', '#e07a4f'], ['Snake Plant', 'Tall', 449, 'Low', 'Medium', 'Every two weeks', 1, '#3d8b4a', '#5b7fdb'],
+  ['Golden Barrel', 'Cactus', 349, 'Bright', 'Small', 'Every three weeks', 2, '#4b9a52', '#f2b84b'], ['Money Plant', 'Hanging', 249, 'Low', 'Medium', 'Once a week', 3, '#57a639', '#d9577a'],
+  ['Peace Lily', 'Flowering', 549, 'Medium', 'Medium', 'Twice a week', 4, '#2f8f57', '#4ba3a0'], ['Rubber Plant', 'Leafy', 699, 'Medium', 'Large', 'Once a week', 0, '#1f6b4a', '#f2b84b'],
+  ['Aloe Vera', 'Tall', 199, 'Bright', 'Small', 'Every two weeks', 1, '#5fa777', '#e07a4f'], ['String of Hearts', 'Hanging', 599, 'Bright', 'Small', 'Every ten days', 3, '#6b9b5e', '#5b7fdb'],
+  ['Hibiscus', 'Flowering', 379, 'Bright', 'Medium', 'Every other day', 4, '#3b8f3f', '#e07a4f'], ['Bunny Ears', 'Cactus', 299, 'Bright', 'Small', 'Every three weeks', 2, '#6aa84f', '#d9577a'],
+  ['ZZ Plant', 'Leafy', 649, 'Low', 'Medium', 'Every two weeks', 0, '#2b7a4b', '#4ba3a0'], ['Areca Palm', 'Tall', 1199, 'Medium', 'Large', 'Twice a week', 5, '#6cab3c', '#8a6d5a'],
+].map(([name, kind, price, light, size, water, k, leaf, pot], id) => ({ id, name, kind, price, light, size, water, art: art(k, leaf, pot) }));
+const CATS = [['All', 0, '#dcefe0'], ['Leafy', 5, '#fdeacb'], ['Tall', 1, '#dfe8fb'], ['Cactus', 2, '#fbdfe3'], ['Hanging', 3, '#e8f3cf'], ['Flowering', 4, '#d6efec']];
+const FREE = 999, SHIP = 79, KEY = 'leafline';
+const s = load(KEY, () => ({ cart: {}, liked: [], theme: '' })); let cat = 'All';
+const keep = () => save(KEY, s), root = document.documentElement;
+
+if (s.theme) root.dataset.theme = s.theme;
+$('#theme').onclick = () => { const dark = s.theme ? s.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches; root.dataset.theme = s.theme = dark ? 'light' : 'dark'; keep(); };
+
+$('#cats').innerHTML = CATS.map(([n, k, bg]) => `<button data-cat="${n}" style="background:${bg}">${art(k, '#2f8f57', '#e07a4f')}${n}</button>`).join('');
+function draw() {
+  const q = $('#q').value.trim().toLowerCase(), l = $('#light').value, by = $('#sort').value;
+  const out = PLANTS.filter(p => (cat === 'All' || p.kind === cat) && (!l || p.light === l) && p.name.toLowerCase().includes(q));
+  if (by) out.sort((a, b) => by === 'up' ? a.price - b.price : b.price - a.price);
+  $('#found').textContent = `${out.length} ${out.length === 1 ? 'plant' : 'plants'}`;
+  $$('#cats button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat));
+  $('#list').innerHTML = out.map(p => `<article class="card"><button class="pic" data-see="${p.id}" aria-label="About ${p.name}">${p.art}</button><button class="like" data-like="${p.id}" aria-label="Save ${p.name}" aria-pressed="${s.liked.includes(p.id)}"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 20S3 15 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 15 12 20 12 20z"/></svg></button><div><h3>${p.name}</h3><p>${p.light} light, ${p.size.toLowerCase()}</p><footer><b>${inr(p.price)}</b><button class="btn" data-add="${p.id}">Add</button></footer></div></article>`).join('') || '<p class="empty">No plants match. Try another word or set light to "Any light".</p>';
+}
+const lines = () => Object.entries(s.cart).map(([id, n]) => ({ p: PLANTS[id], n })), items = () => lines().reduce((t, l) => t + l.n, 0);
+const total = () => { const sub = lines().reduce((t, l) => t + l.p.price * l.n, 0), ship = !sub || sub >= FREE ? 0 : SHIP; return { sub, ship, all: sub + ship }; };
+const badge = () => { $('#count').textContent = items(); $('#count').hidden = !items(); };
+function change(id, by) { s.cart[id] = (s.cart[id] || 0) + by; if (s.cart[id] < 1) delete s.cart[id]; keep(); badge(); if ($('.drawer')) fillCart(); }
+
+function fillCart() {
+  const t = total();
+  $('.drawer .in').innerHTML = !items() ? '<p class="empty">Your cart is empty. Add a plant to get started.</p>' : `<ul class="items">${lines().map(({ p, n }) => `<li>${p.art}<div><b>${p.name}</b><br><small>${inr(p.price * n)}</small></div><span class="qty"><button data-less="${p.id}" aria-label="One less ${p.name}">−</button><span>${n}</span><button data-add="${p.id}" data-quiet aria-label="One more ${p.name}">+</button></span></li>`).join('')}</ul>
+    <div class="sum"><small>${t.ship ? `Add ${inr(FREE - t.sub)} more for free delivery` : 'Delivery is free on this order'}</small><div class="ship"><i style="width:${Math.min(100, t.sub / FREE * 100)}%"></i></div><p><span>Plants</span><span>${inr(t.sub)}</span></p><p><span>Delivery</span><span>${t.ship ? inr(t.ship) : 'Free'}</span></p><p><span>Total</span><span>${inr(t.all)}</span></p><button class="btn" data-checkout>Check out</button></div>`;
+}
+const openCart = () => { modal('<h2>Your cart</h2><div class="in" style="display:contents"></div>', 'drawer'); fillCart(); };
+
+function checkout() {
+  $('.drawer')?.close();
+  const d = modal(`<h2>Delivery details</h2><form novalidate><label for="n">Name</label><input id="n" autocomplete="name"><label for="a">Address</label><input id="a" autocomplete="street-address"><label for="p">PIN code</label><input id="p" inputmode="numeric" maxlength="6" autocomplete="postal-code"><p class="err" role="alert"></p><button class="btn">Place demo order, ${inr(total().all)}</button></form>`);
+  $('form', d).onsubmit = e => {
+    e.preventDefault(); const v = i => $(i, d).value.trim();
+    const bad = !v('#n') ? ['Add your name.', '#n'] : v('#a').length < 6 ? ['Add your street address.', '#a'] : !/^[1-9]\d{5}$/.test(v('#p')) ? ['Enter a 6-digit PIN code.', '#p'] : null;
+    if (bad) { $('.err', d).textContent = bad[0]; return $(bad[1], d).focus(); }
+    const n = items(); s.cart = {}; keep(); badge(); d.close();
+    modal(`<h2>Order placed</h2><p style="margin:12px 0 18px">Thanks, ${esc(v('#n'))}. ${n} ${n === 1 ? 'plant is' : 'plants are'} on the way. This is a demo, so nothing was charged or sent.</p><button class="btn" data-close>Keep browsing</button>`);
+  };
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.cat) { cat = d.cat; draw(); }
+  else if (d.like) { const id = +d.like; s.liked = s.liked.includes(id) ? s.liked.filter(x => x !== id) : [...s.liked, id]; keep(); draw(); }
+  else if (d.add) { change(d.add, 1); if (d.quiet === undefined) { b.closest('dialog')?.close(); toast(`${PLANTS[d.add].name} added to your cart`); } }
+  else if (d.less) change(d.less, -1);
+  else if (d.see) { const p = PLANTS[d.see]; modal(`<div class="info"><div class="pic">${p.art}</div><div><h2>${p.name}</h2><dl><dt>Type</dt><dd>${p.kind}</dd><dt>Light</dt><dd>${p.light}</dd><dt>Water</dt><dd>${p.water}</dd><dt>Size</dt><dd>${p.size}</dd></dl><button class="btn" data-add="${p.id}">Add for ${inr(p.price)}</button></div></div>`); }
+  else if (d.checkout !== undefined) checkout();
+});
+$('#cart').onclick = openCart; for (const i of ['#q', '#light', '#sort']) $(i).oninput = draw;
+draw(); badge();
+}
+</script>
+</body>
+</html>

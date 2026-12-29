@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>bharat | Web Developer</title>
-<meta name="claude:search" content="Dark developer portfolio website for bharat. A visitor browses six sample projects, flips skills between cards and a spinning 3D globe, follows a snake down a career timeline and writes a message. Near-black page with yellow and blue glows, a hoodie mascot, a spark ring footer, a light theme and English or Hindi text.">
+<meta name="claude:search" content="Dark developer portfolio website for bharat. A visitor opens six working web apps, flips skills between cards and a spinning 3D globe, follows a snake down a career timeline and writes a message. Near-black page with yellow and blue glows, a hoodie mascot, a spark ring footer, a light theme and English or Hindi text.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,7 +43,7 @@
         </div>
         <dl class="stats">
           <div><dd data-stat="projects"></dd><dt data-t="shipped"></dt></div>
-          <div><dd data-stat="lead" data-suffix="×"></dd><dt data-t="leadTimes"></dt></div>
+          <div><dd data-stat="demos"></dd><dt data-t="live"></dt></div>
           <div><dd class="live"><em></em><span data-site="now"></span></dd><dt data-t="interning"></dt></div>
         </dl>
       </div>
@@ -57,11 +57,10 @@
       <div class="head">
         <div><p class="eyebrow"><b>01</b><span data-t="eWork"></span></p><h2 data-words="hWork"></h2></div>
         <div class="seg" id="filter" role="group" aria-label="Filter projects">
-          <button data-v="all" aria-pressed="true" data-t="all"></button><button data-v="full" aria-pressed="false" data-t="full"></button><button data-v="front" aria-pressed="false" data-t="front"></button><button data-v="lead" aria-pressed="false" data-t="lead"></button>
+          <button data-v="all" aria-pressed="true" data-t="all"></button><button data-v="shop" aria-pressed="false" data-t="shop"></button><button data-v="tools" aria-pressed="false" data-t="tools"></button><button data-v="learn" aria-pressed="false" data-t="learn"></button>
         </div>
       </div>
       <div id="grid"></div>
-      <p class="note" data-t="sample"></p>
     </div>
   </section>
 
@@ -99,7 +98,7 @@
             <div><dt data-t="fStage"></dt><dd><em class="dot"></em><span data-t="internAt"></span> <span data-site="now"></span> <span data-t="nowP"></span></dd></div>
             <div><dt data-t="fEdu"></dt><dd class="two"><span data-site="school"></span><small data-site="schoolYears"></small></dd></div>
             <div><dt data-t="shipped"></dt><dd><b class="num" data-count="projects"></b></dd></div>
-            <div><dt data-t="fAch"></dt><dd class="ach"><span style="--b:#e0a106"><b data-count="team"></b> × <span data-t="aTeam"></span></span><span style="--b:#2b6cb0"><b data-count="lead"></b> × <span data-t="aLead"></span></span><span style="--b:#159a3c"><b data-count="demos"></b> × <span data-t="aDemo"></span></span></dd></div>
+            <div><dt data-t="fAch"></dt><dd class="ach"><span style="--b:#2b6cb0"><b data-count="projects"></b> × <span data-t="aApp"></span></span><span style="--b:#159a3c"><b data-count="demos"></b> × <span data-t="aDemo"></span></span></dd></div>
           </dl>
         </div>
         <ul id="strip"></ul>
@@ -113,6 +112,7 @@
             <p class="pct" id="pct"></p><div class="bar"><i id="pctbar"></i></div>
             <dl><div><dt data-t="now"></dt><dd><em class="dot"></em><b id="jNow"></b></dd></div><div><dt data-t="next"></dt><dd id="jNext"></dd></div></dl>
           </div>
+          <p class="note" data-t="sample"></p>
         </div></div>
         <div class="trail"><canvas id="snake" aria-hidden="true"></canvas><ol id="steps"></ol></div>
       </div>

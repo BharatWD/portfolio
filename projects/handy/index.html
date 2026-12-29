@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Handy home repairs</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..800&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<style>
+:root{color-scheme:dark;--bg:#1b1b1d;--panel:#262629;--ink:#f6f4f0;--mute:#b3b0a9;--line:#3a3a3f;--go:#ff8a3d;--focus:#ff8a3d;--bad:#ff8f8f}
+body{background:radial-gradient(800px 500px at 90% -5%,#3d3029,#0000),var(--bg);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif}.w{width:min(1140px,100% - 36px);margin:auto}
+header{display:flex;align-items:center;gap:20px;padding:20px 0}header b{font-size:25px;font-weight:800;letter-spacing:-.02em}.back{color:var(--mute);font-size:15px}header .btn{margin-left:auto}
+h1{font-size:clamp(40px,6.4vw,72px);line-height:1;letter-spacing:-.04em;font-weight:700;margin-top:20px}.lead{color:var(--mute);font-size:20px;margin:12px 0 28px}h2{font-size:24px;letter-spacing:-.02em;font-weight:700}
+.btn{min-height:46px;padding:0 20px;border-radius:99px;background:var(--go);color:#271202;font-weight:700}.btn.quiet{background:none;border:1px solid #55555c;color:var(--ink)}.btn:disabled{opacity:.4;cursor:default}
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.jobs button{display:flex;gap:16px;align-items:center;text-align:left;padding:18px;border-radius:20px;background:var(--panel);border:2px solid var(--line);transition:transform .2s,border-color .2s}.jobs button:hover{transform:translateY(-3px)}.jobs [aria-pressed=true]{border-color:var(--go);background:#3a2a1f}.jobs svg{flex:none;width:52px;height:52px;padding:11px;border-radius:15px;background:var(--go);color:#271202;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.jobs b{display:block;font-size:20px}small{color:var(--mute);font-size:15px}
+.book{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;margin:34px 0 60px;align-items:start}.p{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:24px}.p+.p{margin-top:16px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:14px 3px 8px}.days button{flex:1 0 74px;border-radius:16px;border:1px solid #55555c;padding:8px 0;font-size:15px;line-height:1.25}.days b{display:block;font-size:22px}.days [aria-pressed=true],.slots [aria-pressed=true]{background:var(--ink);color:#1b1b1d;border-color:var(--ink)}
+.who{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--line)}.who:first-child{border:0}.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}.slots button{min-height:44px;border-radius:12px;border:1px solid #55555c;font-weight:600}.slots button:disabled{opacity:.32;text-decoration:line-through;cursor:default}
+input,textarea{background:#1b1b1d;border:1px solid #55555c;border-radius:14px}.sum{position:sticky;top:16px}.sum dl{margin:12px 0}.sum dl div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}.sum dt{color:var(--mute)}.sum dd{margin:0;text-align:right;font-weight:600}.sum .btn{width:100%;margin-top:6px}
+.trip{padding:16px 0;border-top:1px solid var(--line)}.trip:first-of-type{border:0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}.steps span{font-size:14px;color:var(--mute);border-top:5px solid #48484e;padding-top:5px}.steps .on{border-color:var(--go);color:var(--ink);font-weight:600}.act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.act .btn{min-height:44px;font-size:15px}.star{width:40px;height:44px;font-size:26px;color:#66666c}.star.on{color:#ffc24b}
+footer{color:var(--mute);font-size:14px;padding-bottom:34px}footer button{text-decoration:underline;min-height:44px}
+@media(max-width:860px){.jobs{grid-template-columns:1fr 1fr;gap:10px}.jobs button{flex-direction:column;align-items:flex-start;padding:14px;gap:10px}.book{grid-template-columns:minmax(0,1fr)}.who{grid-template-columns:1fr}.p{padding:18px}.sum{position:static}}
+</style>
+</head>
+<body><div class="w">
+<header><b>Handy</b><a class="back" href="../../index.html#work">Portfolio</a><button class="btn quiet" id="mine"></button></header>
+<h1>What needs fixing?</h1><p class="lead">Pick a job, choose a time, and follow the visit from here.</p>
+<div class="jobs" id="jobs"></div>
+<div class="book"><div><section class="p"><h2>Pick a time</h2><div class="days" id="days"></div><div id="people"></div></section>
+<section class="p"><h2>Where should we come?</h2><label for="ad">Address</label><input id="ad" autocomplete="street-address"><label for="no">What is wrong? (optional)</label><textarea id="no" rows="2"></textarea></section></div>
+<aside class="p sum" id="sum"></aside></div>
+<footer>A demo with sample workers. Nobody is really booked or paid. <button id="reset">Clear my bookings</button></footer>
+</div>
+<script src="../kit.js"></script>
+<script>
+{
+const KEY = 'handy', JOBS = [['Plumbing', 'Leaks, taps, drains', 349, '<path d="M4 5h9a4 4 0 0 1 4 4v3h3v5h-9v-5h2v-2H4z"/><path d="M15.500 20v1"/>'], ['Electrical', 'Lights, fans, sockets', 399, '<path d="M13 2 5 14h6l-1 8 8-12h-6z"/>'], ['Carpentry', 'Doors, shelves, hinges', 449, '<path d="M14 4l6 6-3 3-6-6zM12 9 3 18l3 3 9-9"/>'], ['Painting', 'Walls and touch-ups', 299, '<rect x="4" y="3" width="14" height="6" rx="1"/><path d="M18 6h3v5h-9v3M10.500 14h3v7h-3z"/>'], ['AC service', 'Cleaning and cooling', 599, '<path d="M12 2v20M3.500 7l17 10M20.500 7l-17 10M9 4l3 2 3-2M9 20l3-2 3 2"/>'], ['Appliances', 'Washer, fridge, oven', 499, '<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="14" r="4.500"/><path d="M7 6h3"/>']];
+const PEOPLE = [['Ravi Kumar', [0, 4]], ['Farida Sheikh', [1, 5]], ['Joseph Thomas', [2, 3]], ['Sunita Patil', [0, 1]], ['Imran Ali', [4, 5]], ['Lata Joshi', [2, 3]]], SLOTS = [9, 11, 13, 15, 17], STEPS = ['Booked', 'On the way', 'Done'], VISIT = 99;
+let s = load(KEY, () => ({ trips: [] })), job = 0, date = plus(TODAY, 1), slot = null;
+const keep = () => save(KEY, s), hour = h => `${h > 12 ? h - 12 : h} ${h < 12 ? 'am' : 'pm'}`;
+// Sample diary: the same worker, day and hour is always busy or always free.
+const busy = (w, d, h) => ([...(w + d + h)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % 10 < 3) || s.trips.some(t => t.who === w && t.date === d && t.hour === h) || (d === TODAY && h <= new Date().getHours());
+
+function draw() {
+  const live = s.trips.filter(t => t.step < 2).length; $('#mine').textContent = `My bookings${live ? ` (${live})` : ''}`;
+  $('#jobs').innerHTML = JOBS.map(([n, about, price, p], i) => `<button data-job="${i}" aria-pressed="${i === job}"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg><span><b>${n}</b><small>${about}<br>${inr(price)} an hour</small></span></button>`).join('');
+  $('#days').innerHTML = Array.from({ length: 7 }, (_, i) => plus(TODAY, i)).map((d, i) => `<button data-date="${d}" aria-pressed="${d === date}">${i ? show(d, { weekday: 'short' }) : 'Today'}<b>${day(d).getDate()}</b>${show(d, { month: 'short' })}</button>`).join('');
+  $('#people').innerHTML = PEOPLE.filter(p => p[1].includes(job)).map(([w]) => `<div class="who"><div><b>${w}</b><br><small>${JOBS[job][0]}</small></div><div class="slots">${SLOTS.map(h => `<button data-who="${w}" data-hour="${h}" aria-pressed="${slot?.who === w && slot.hour === h}" ${busy(w, date, h) ? 'disabled' : ''}>${hour(h)}</button>`).join('')}</div></div>`).join('');
+  $('#sum').innerHTML = `<h2>Your visit</h2><dl><div><dt>Job</dt><dd>${JOBS[job][0]}</dd></div><div><dt>Worker</dt><dd>${slot ? slot.who : 'Not picked'}</dd></div><div><dt>Time</dt><dd>${slot ? `${show(date)}, ${hour(slot.hour)}` : 'Not picked'}</dd></div><div><dt>Visit fee</dt><dd>${inr(VISIT)}</dd></div><div><dt>First hour</dt><dd>${inr(JOBS[job][2])}</dd></div><div><dt>From</dt><dd style="font-size:24px">${inr(VISIT + JOBS[job][2])}</dd></div></dl><p class="err" role="alert"></p><button class="btn" data-book>Book this visit</button><p style="margin-top:12px"><small>Pay after the job. Cancel free until the worker sets off.</small></p>`;
+}
+function fill() {
+  const d = $('dialog.trips'); if (!d) return;
+  $('.in', d).innerHTML = [...s.trips].reverse().map(t => `<div class="trip"><b>${t.job}, ${show(t.date)} at ${hour(t.hour)}</b><br><small>${t.who}, ${esc(t.place)}</small><div class="steps">${STEPS.map((x, i) => `<span class="${i <= t.step ? 'on' : ''}">${x}</span>`).join('')}</div><div class="act">${t.step < 2 ? `<button class="btn" data-step="${t.id}">${t.step ? 'Mark as done' : 'Worker sets off'}</button>${t.step ? '' : `<button class="btn quiet" data-cancel="${t.id}">Cancel</button>`}` : `<small>How was it?</small>${[1, 2, 3, 4, 5].map(n => `<button class="star ${n <= t.stars ? 'on' : ''}" data-rate="${t.id}" data-n="${n}" aria-label="${n} of 5">★</button>`).join('')}`}</div></div>`).join('') || '<p style="padding:16px 0">No bookings yet. Pick a job and a time to make one.</p>';
+}
+const trips = () => { modal('<h2>My bookings</h2><small>Use the orange buttons to play the worker’s side.</small><div class="in"></div>', 'trips'); fill(); };
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, t = id => s.trips.find(x => x.id === id);
+  if (d.job) { job = +d.job; slot = null; draw(); } else if (d.date) { date = d.date; slot = null; draw(); $(`[data-date="${date}"]`).scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else if (d.who) { slot = { who: d.who, hour: +d.hour }; draw(); }
+  else if (d.step) { t(d.step).step++; keep(); fill(); draw(); } else if (d.rate) { t(d.rate).stars = +d.n; keep(); fill(); }
+  else if (d.cancel) { s.trips = s.trips.filter(x => x.id !== d.cancel); keep(); fill(); draw(); toast('Booking cancelled'); }
+  else if (d.book !== undefined) {
+    const place = $('#ad').value.trim(), bad = !slot ? 'Pick a worker and a time first.' : place.length < 6 ? 'Add the address for the visit.' : busy(slot.who, date, slot.hour) ? 'That time was just taken. Pick another.' : '';
+    if (bad) { $('#sum .err').textContent = bad; if (slot) $('#ad').focus(); return; }
+    s.trips.push({ id: uid(), job: JOBS[job][0], who: slot.who, date, hour: slot.hour, place, note: $('#no').value.trim(), step: 0, stars: 0 }); keep(); slot = null; $('#no').value = ''; draw(); trips(); toast('Visit booked');
+  }
+});
+$('#mine').onclick = trips; $('#reset').onclick = () => ask('Clear all your bookings?', 'Clear', () => { s.trips = []; keep(); draw(); });
+draw();
+}
+</script>
+</body>
+</html>

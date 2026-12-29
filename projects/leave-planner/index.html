@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leave Planner</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..800&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<style>
+:root{color-scheme:dark;--bg:#0d1b33;--panel:#15294b;--ink:#eef4ff;--mute:#a9bcdb;--line:#2a4270;--ok:#2fc46b;--wait:#f5a524;--blue:#6aa5ff;--focus:#6aa5ff;--bad:#ff8f8f}
+body{background:radial-gradient(900px 600px at 85% 0,#1b4a86,#0000),var(--bg);color:var(--ink);font:16px/1.5 'Albert Sans',system-ui,sans-serif}.w{width:min(1180px,100% - 36px);margin:auto}
+header{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:22px 0}header b{font-size:22px;letter-spacing:-.02em}.back{color:var(--mute);font-size:15px;}.seg{margin-left:auto;display:flex;padding:4px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}.seg button{min-height:40px;padding:0 18px;border-radius:10px;font-weight:700}.seg [aria-pressed=true]{background:#eef4ff;color:#0d1b33}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.03em}.lead{color:var(--mute);font-size:18px;margin:8px 0 26px}h2{font-size:21px;letter-spacing:-.02em}
+.g{display:grid;grid-template-columns:400px minmax(0,1fr);gap:22px;align-items:start}.p{background:#15294be0;border:1px solid var(--line);border-radius:22px;padding:22px}
+input,select,textarea{background:#0d1b33;border:1px solid #3a558a;border-radius:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{min-height:46px;padding:0 20px;border-radius:12px;background:var(--blue);color:#071429;font-weight:800}.btn.quiet{background:none;border:1px solid #3a558a;color:var(--ink)}.btn.ok{background:var(--ok)}.count{font-size:15px;color:var(--mute);margin-top:12px;min-height:1.5em}
+.left{display:flex;gap:12px;align-items:center;margin-bottom:6px}.left b{font-size:42px;letter-spacing:-.04em;line-height:1}.left+div{height:8px;border-radius:4px;background:#0d1b33;overflow:hidden;display:flex;gap:2px;margin-bottom:18px}.left+div i{background:var(--ok)}.left+div i+i{background:var(--wait)}
+.cal header{padding:0 0 14px;gap:8px}.cal header h2{margin-right:auto}.nav{width:44px;height:44px;border-radius:12px;border:1px solid #3a558a;font-size:20px}.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.grid span{text-align:center;font-size:14px;color:var(--mute)}.grid button{min-height:66px;border-radius:12px;background:#ffffff0d;padding:7px 9px;text-align:left;font-weight:600;display:flex;flex-direction:column;justify-content:space-between;border:2px solid #0000}.grid button.off{opacity:.45}.grid button.today{border-color:var(--blue)}.grid button[aria-pressed=true]{border-color:#fff}.grid button.a{background:#1c7c48}.grid button.w8{background:#9a6207}.grid em{font-style:normal;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+.key{display:flex;gap:18px;font-size:15px;color:var(--mute);margin-top:14px}.key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:7px;vertical-align:-2px}
+.list{margin-top:22px}.list li{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.list li>div:first-child{flex:1 1 240px}.list small{color:var(--mute);font-size:15px;display:block}.tag{font-size:14px;font-weight:800;padding:3px 11px;border-radius:8px;background:#33486f}.tag.approved{background:var(--ok);color:#04210f}.tag.pending{background:var(--wait);color:#2b1a00}.act{display:flex;gap:8px}.act .btn{min-height:42px;padding:0 15px}
+footer{padding:26px 0 40px;color:var(--mute);font-size:14px}footer button{text-decoration:underline;min-height:44px}
+@media(max-width:900px){.g{grid-template-columns:minmax(0,1fr)}.grid{gap:4px}.grid button{min-height:52px;padding:5px 6px}.grid em{font-size:0;height:6px;border-radius:3px;background:#fff9}.p{padding:16px}}
+</style>
+</head>
+<body><div class="w">
+<header><b>Leave Planner</b><a class="back" href="../../index.html#work">Portfolio</a><div class="seg" role="group" aria-label="View as"><button data-role="student">Student</button><button data-role="teacher">Teacher</button></div></header>
+<h1 id="h"></h1><p class="lead" id="sub"></p>
+<div class="g"><section class="p" id="left"></section><section class="p cal" id="cal"></section></div>
+<section class="p list" id="list"></section>
+<footer>A demo with sample people. Data stays in this browser. <button id="reset">Reset sample data</button></footer>
+</div>
+<script src="../kit.js"></script>
+<script>
+{
+const KEY = 'leave-planner', ME = 'Asha Rao', YEAR = 12, TYPES = ['Sick', 'Family', 'Travel', 'Exam break', 'Other'];
+const weekday = n => { let d = plus(TODAY, n); while (day(d).getDay() % 6 === 0) d = plus(d, 1); return d; };
+const seed = () => ({ role: 'student', list: [[ME, 'Family', -9, 1, 'Sister’s wedding', 'approved', 'Enjoy the day.'], [ME, 'Sick', -2, 0, 'Fever', 'approved', ''], [ME, 'Travel', 6, 1, 'Visiting my grandparents', 'pending', ''], ['Dev Mehta', 'Exam break', 1, 2, 'Entrance exam in Pune', 'pending', ''], ['Meera Nair', 'Sick', 0, 1, 'Dentist and rest', 'approved', ''], ['Kabir Khan', 'Other', 9, 0, 'Passport appointment', 'pending', '']].map(([who, type, n, len, reason, status, note], i) => { const from = weekday(n); return { id: 's' + i, who, type, from, to: plus(from, len), reason, status, note }; }) });
+let s = load(KEY, seed), month = TODAY.slice(0, 7), pick = '';
+const keep = () => save(KEY, s), mine = () => s.list.filter(r => r.who === ME);
+const used = st => mine().filter(r => r.status === st && r.from.slice(0, 4) === TODAY.slice(0, 4)).reduce((t, r) => t + workdays(r.from, r.to), 0);
+const span = r => (r.from === r.to ? show(r.from) : `${show(r.from)} to ${show(r.to)}`) + `, ${workdays(r.from, r.to)} ${workdays(r.from, r.to) === 1 ? 'day' : 'days'}`;
+
+function calendar() {
+  const first = day(month + '-01'), start = plus(iso(first), -((first.getDay() + 6) % 7)), cells = Array.from({ length: 42 }, (_, i) => plus(start, i)).filter((d, i) => i < 35 || cells35(start, month));
+  $('#cal').innerHTML = `<header><h2>${first.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}</h2><button class="nav" data-m="-1" aria-label="Previous month">‹</button><button class="nav" data-m="1" aria-label="Next month">›</button></header><div class="grid">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => `<span>${d}</span>`).join('')}${cells.map(d => {
+    const on = day(d).getDay() % 6 ? s.list.filter(r => r.status !== 'declined' && r.from <= d && d <= r.to) : [], ok = on.some(r => r.status === 'approved');
+    return `<button data-day="${d}" aria-pressed="${d === pick}" aria-label="${show(d)}${on.length ? ', ' + on.map(r => `${esc(r.who)} ${r.status}`).join(', ') : ''}" class="${d.slice(0, 7) === month ? '' : 'off'} ${d === TODAY ? 'today' : ''} ${on.length ? ok ? 'a' : 'w8' : ''}">${day(d).getDate()}${on.length ? `<em>${esc(on[0].who.split(' ')[0])}${on.length > 1 ? ` +${on.length - 1}` : ''}</em>` : ''}</button>`;
+  }).join('')}</div><p class="key"><span><i style="background:#1c7c48"></i>Approved</span><span><i style="background:#9a6207"></i>Waiting</span></p>`;
+}
+// Show a sixth week only when the month reaches it.
+const cells35 = (start, m) => plus(start, 35).slice(0, 7) === m;
+
+function left() {
+  if (s.role === 'student') {
+    const a = used('approved'), w = used('pending');
+    $('#left').innerHTML = `<div class="left"><b>${Math.max(0, YEAR - a - w)}</b><span>days left this year<br><small style="color:var(--mute)">${a} approved, ${w} waiting, ${YEAR} in total</small></span></div><div><i style="width:${a / YEAR * 100}%"></i><i style="width:${w / YEAR * 100}%"></i></div>
+      <h2>Ask for leave</h2><form id="ask" novalidate><label for="ty">Type</label><select id="ty">${TYPES.map(t => `<option>${t}</option>`).join('')}</select><div class="two"><div><label for="fr">First day</label><input id="fr" type="date" min="${TODAY}" value="${weekday(3)}"></div><div><label for="to">Last day</label><input id="to" type="date" min="${TODAY}" value="${weekday(3)}"></div></div><label for="re">Reason</label><textarea id="re" rows="2"></textarea><p class="count" id="n"></p><p class="err" role="alert"></p><button class="btn">Send request</button></form>`; count();
+  } else {
+    const q = s.list.filter(r => r.status === 'pending').sort((a, b) => a.from < b.from ? -1 : 1);
+    $('#left').innerHTML = `<h2>${q.length ? `${q.length} waiting for you` : 'All caught up'}</h2><ul class="list" style="margin-top:8px">${q.map(r => `<li><div><b>${esc(r.who)}</b><small>${esc(r.type)}, ${span(r)}</small><small>${esc(r.reason)}</small></div><div class="act"><button class="btn ok" data-do="approved" data-id="${r.id}">Approve</button><button class="btn quiet" data-do="declined" data-id="${r.id}">Decline</button></div></li>`).join('') || '<li><small>New requests will show up here.</small></li>'}</ul>`;
+  }
+}
+const count = () => { const f = $('#fr')?.value, t = $('#to')?.value; if (f && t) $('#n').textContent = t < f ? '' : `That is ${workdays(f, t)} school ${workdays(f, t) === 1 ? 'day' : 'days'}. Weekends are not counted.`; };
+function list() {
+  const all = (pick ? s.list.filter(r => r.from <= pick && pick <= r.to) : s.role === 'student' ? mine() : s.list).slice().sort((a, b) => a.from < b.from ? 1 : -1);
+  $('#list').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px"><h2>${pick ? `Away on ${show(pick)}` : s.role === 'student' ? 'Your requests' : 'All requests'}</h2>${pick ? '<button class="btn quiet" data-clear>Show all</button>' : ''}</div><ul>${all.map(r => `<li><div><b>${esc(r.who)}, ${esc(r.type.toLowerCase())}</b><small>${span(r)}. ${esc(r.reason)}</small>${r.note ? `<small>Teacher: ${esc(r.note)}</small>` : ''}</div><span class="tag ${r.status}">${{ approved: 'Approved', pending: 'Waiting', declined: 'Declined' }[r.status]}</span>${r.who === ME && r.status === 'pending' && s.role === 'student' ? `<button class="btn quiet" data-drop="${r.id}">Withdraw</button>` : ''}</li>`).join('') || '<li><small>Nobody is away.</small></li>'}</ul>`;
+}
+function draw() {
+  $$('[data-role]').forEach(b => b.setAttribute('aria-pressed', b.dataset.role === s.role)); const st = s.role === 'student';
+  $('#h').textContent = st ? 'Plan time off' : 'Review leave'; $('#sub').textContent = st ? `Signed in as ${ME}. Ask, wait for a reply, and see who else is away.` : 'Approve or decline, and check the calendar for clashes first.';
+  left(); calendar(); list();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.role) { s.role = d.role; pick = ''; keep(); draw(); }
+  else if (d.m) { const x = day(month + '-01'); x.setMonth(x.getMonth() + +d.m); month = iso(x).slice(0, 7); calendar(); }
+  else if (d.day) { pick = pick === d.day ? '' : d.day; calendar(); list(); } else if (d.clear !== undefined) { pick = ''; calendar(); list(); }
+  else if (d.drop) ask('Withdraw this request?', 'Withdraw', () => { s.list = s.list.filter(r => r.id !== d.drop); keep(); draw(); });
+  else if (d.do) {
+    const r = s.list.find(x => x.id === d.id), no = d.do === 'declined';
+    const m = modal(`<h2>${no ? 'Decline' : 'Approve'} ${esc(r.who)}?</h2><p style="color:var(--mute);margin-top:6px">${esc(r.type)}, ${span(r)}</p><form><label for="note">Note to the student${no ? '' : ' (optional)'}</label><textarea id="note" rows="2"></textarea><p class="err" role="alert"></p><button class="btn ${no ? '' : 'ok'}">${no ? 'Decline request' : 'Approve request'}</button></form>`);
+    $('form', m).onsubmit = x => { x.preventDefault(); const note = $('#note', m).value.trim(); if (no && !note) return $('.err', m).textContent = 'Tell the student why.'; Object.assign(r, { status: d.do, note }); keep(); m.close(); draw(); toast(no ? 'Request declined' : 'Request approved'); };
+  }
+});
+document.addEventListener('input', e => { if (e.target.id === 'fr' && $('#to').value < e.target.value) $('#to').value = e.target.value; count(); });
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'ask') return; e.preventDefault(); const from = $('#fr').value, to = $('#to').value, reason = $('#re').value.trim(), n = from && to && to >= from ? workdays(from, to) : 0;
+  const bad = !from || !to ? 'Pick both dates.' : from < TODAY ? 'The first day is in the past.' : to < from ? 'The last day is before the first day.' : !n ? 'Those days are a weekend, so you do not need leave.' : mine().some(r => r.status !== 'declined' && overlaps(r, { from, to })) ? 'You already have a request for some of those days.' : from.slice(0, 4) === TODAY.slice(0, 4) && n > YEAR - used('approved') - used('pending') ? 'That is more days than you have left.' : !reason ? 'Add a short reason.' : '';
+  if (bad) return $('#ask .err').textContent = bad;
+  s.list.push({ id: uid(), who: ME, type: $('#ty').value, from, to, reason, status: 'pending', note: '' }); month = from.slice(0, 7); keep(); draw(); toast('Request sent. Switch to Teacher to answer it.');
+});
+$('#reset').onclick = () => ask('Replace everything with the sample data?', 'Reset', () => { s = seed(); pick = ''; month = TODAY.slice(0, 7); keep(); draw(); });
+draw();
+}
+</script>
+</body>
+</html>

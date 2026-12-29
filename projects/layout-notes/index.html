@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Layout Notes</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400..700&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<style>
+:root{color-scheme:light;--bg:#f1f6ff;--panel:#fff;--ink:#14223d;--mute:#53637f;--line:#d6e2f6;--blue:#1556c9;--focus:#1556c9}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif}
+header{display:flex;align-items:center;gap:12px 26px;flex-wrap:wrap;background:var(--panel);border-bottom:1px solid var(--line);padding:14px 26px}header b{font-size:18px}.back{font-size:15px;color:var(--mute)}.prog{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:15px}.prog i{display:block;width:170px;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.prog i::before{content:"";display:block;height:100%;width:var(--p);background:var(--blue);transition:width .4s}
+.lay{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1240px;margin:auto;gap:30px;padding:28px 26px 50px}
+nav button{display:flex;gap:12px;align-items:center;width:100%;min-height:48px;padding:6px 12px;border-radius:12px;text-align:left}nav button:hover{background:#e2ecfd}nav [aria-current=true]{background:var(--blue)!important;color:#fff}nav span{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid currentColor;font-size:13px;line-height:22px;text-align:center}nav .ok span{background:#0b7a4b;border-color:#0b7a4b;color:#fff}
+h1{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.03em}main>p{color:var(--mute);max-width:62ch;margin:10px 0 22px;font-size:17px}
+.play{display:grid;grid-template-columns:minmax(0,1fr) 270px;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}.stage{min-height:370px;padding:34px;display:grid;place-items:center;overflow:auto;background:radial-gradient(#cddcf5 1px,#0000 1.500px) 0 0/18px 18px}.panel{border-left:1px solid var(--line);padding:20px}.panel label{display:flex;justify-content:space-between;margin-top:0}.panel output{color:var(--blue)}.panel input{accent-color:var(--blue);margin-bottom:18px}.panel select{border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:18px}
+.say{border-radius:14px;padding:13px 15px;font-size:15px;background:#fff1dc;color:#7a4300}.say.ok{background:#dcf5e8;color:#075a37}.say b{display:block}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.btn{min-height:46px;padding:0 20px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600}.btn.quiet{background:none;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.4;cursor:default}.row .end{margin-left:auto}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;width:min(360px,100%);box-shadow:0 12px 34px #1556c914}
+@media(max-width:900px){.lay{grid-template-columns:minmax(0,1fr);padding:18px 16px 40px;gap:20px}nav ol{display:flex;overflow-x:auto;gap:8px;padding-bottom:6px}nav li{flex:none}nav button{border:1px solid var(--line);background:#fff}.play{grid-template-columns:minmax(0,1fr)}.panel{border:0;border-top:1px solid var(--line)}.stage{min-height:300px;padding:20px}header{padding:12px 16px}.prog{margin:0;width:100%}.prog i{flex:1}.row .end{margin:0}}
+</style>
+</head>
+<body>
+<header><b>Layout Notes</b><a class="back" href="../../index.html#work">Portfolio</a><div class="prog"><i id="bar"></i><span id="done"></span></div></header>
+<div class="lay"><nav aria-label="Lessons"><ol id="nav"></ol></nav>
+<main><h1 id="t"></h1><p id="b"></p>
+<div class="play"><div class="stage" id="stage"></div><div class="panel"><div id="ctl"></div><div class="say" id="say" aria-live="polite"></div></div></div>
+<div class="row"><button class="btn" id="mark"></button><button class="btn quiet" id="prev">Previous</button><button class="btn quiet" id="next">Next lesson</button><button class="btn quiet end" id="reset">Start over</button></div></main></div>
+<script src="../kit.js"></script>
+<script>
+{
+const text = 'Good text is easy to follow. Your eye reaches the end of a line and finds the start of the next one without hunting for it. Lines that run too long lose the reader, and lines that are too short break every thought in half.';
+const card = (inner, st = '') => `<div class="box" style="${st}">${inner}</div>`, grey = n => { const v = Math.round(n * 2.55); return [v, v, v]; };
+const range = (k, l, min, max, v, u = 'px', step = 1) => ({ k, l, min, max, v, u, step });
+// Each lesson starts with a mistake. test() returns [fixed?, feedback].
+const LESSONS = [
+  { t: 'Space and grouping', b: 'Items that sit close together read as one thing. Give each label a small gap to its own field and a bigger gap before the next pair.', c: [range('a', 'Label to field', 2, 32, 20), range('b', 'Between pairs', 2, 48, 20)],
+    draw: v => card(['Name', 'Email', 'City'].map((x, i) => `<div style="margin-top:${i ? v.b : 0}px"><b style="font-size:14px;display:block;margin-bottom:${v.a}px">${x}</b><div style="height:38px;border:1px solid #b9c9e6;border-radius:8px"></div></div>`).join('')),
+    test: v => v.b >= v.a * 2 ? [1, 'Each label clearly belongs to its field.'] : [0, 'Make the gap between pairs at least twice the gap inside a pair.'] },
+  { t: 'Alignment', b: 'One shared edge makes a layout feel calm. When every item picks its own edge, the eye has to search for each one.', c: [{ k: 'a', l: 'Line items up', o: ['Mixed', 'Left', 'Centre', 'Right'], v: 'Mixed' }],
+    draw: v => { const f = i => ({ Left: 'left', Centre: 'center', Right: 'right' })[v.a] || ['right', 'left', 'center'][i]; return card(`<h3 style="text-align:${f(0)};font-size:22px">Weekend market</h3><p style="text-align:${f(1)};margin:8px 0 16px">Fresh food, local makers and live music by the lake.</p><div style="text-align:${f(2)}"><span class="btn" style="display:inline-block;line-height:46px">Get directions</span></div>`); },
+    test: v => v.a === 'Mixed' ? [0, 'Three items, three different edges. Pick one.'] : v.a === 'Right' ? [0, 'It is consistent, but English is read from the left. Try another edge.'] : [1, v.a === 'Left' ? 'One strong left edge. Best for reading.' : 'Fine for a short, stand-alone card like this.'] },
+  { t: 'Size and order', b: 'Size tells people what to read first. If the title and the text are nearly the same size, nothing leads.', c: [range('a', 'Title', 14, 52, 19), range('b', 'Text', 12, 24, 17)],
+    draw: v => card(`<h3 style="font-size:${v.a}px;line-height:1.1;letter-spacing:-.02em">Night train to Goa</h3><p style="font-size:${v.b}px;margin-top:10px">Leaves at 22:10 and arrives in time for breakfast on the beach.</p>`),
+    test: v => v.b < 15 ? [0, 'The text is too small to read with ease. Go to 15px or more.'] : v.a / v.b < 1.7 ? [0, `The title is ${(v.a / v.b).toFixed(1)} times the text. Aim for 1.7 or more.`] : [1, `The title is ${(v.a / v.b).toFixed(1)} times the text, so it leads.`] },
+  { t: 'Contrast', b: 'Pale grey text looks elegant and is hard to read. The web guideline (WCAG AA) asks for a ratio of 4.5 to 1 for normal text.', c: [range('a', 'Text brightness', 0, 100, 72, '%'), range('b', 'Background', 0, 100, 96, '%')],
+    draw: v => card(`<h3 style="font-size:24px">Museum hours</h3><p style="margin-top:8px">Open every day from 10 to 6. Last entry is one hour before closing.</p><p style="margin-top:16px;font-size:30px;font-weight:700">${contrast(grey(v.a), grey(v.b)).toFixed(1)} : 1</p>`, `background:rgb(${grey(v.b)});color:rgb(${grey(v.a)})`),
+    test: v => { const r = contrast(grey(v.a), grey(v.b)); return r >= 4.5 ? [1, `${r.toFixed(1)} to 1 passes for normal text.`] : [0, `${r.toFixed(1)} to 1 is too low. Move the two apart until you reach 4.5.`]; } },
+  { t: 'Line length', b: 'Between 45 and 75 characters is a comfortable line. Longer lines make it hard to find the next one.', c: [range('a', 'Characters per line', 18, 100, 95, '')],
+    draw: v => `<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;justify-self:start"><p style="width:${v.a}ch;font-size:14px">${text} ${text}</p></div>`,
+    test: v => v.a < 45 ? [0, 'Too short. The text breaks up every thought.'] : v.a > 75 ? [0, 'Too long. It is easy to lose your place.'] : [1, 'A comfortable measure for reading.'] },
+  { t: 'Line spacing', b: 'Lines need air between them, but not so much that they drift apart. For body text, 1.4 to 1.7 times the font size works well.', c: [range('a', 'Line height', 1, 2.6, 1.05, '', .05)],
+    draw: v => card(`<p style="line-height:${v.a}">${text}</p>`), test: v => v.a < 1.4 ? [0, 'Too tight. The lines run into each other.'] : v.a > 1.7 ? [0, 'Too loose. It stops reading as one paragraph.'] : [1, 'Even and easy to read.'] },
+  { t: 'Grids that fit', b: 'Columns should follow the space you have. Squeezing in one more column is no help if the cards become too narrow to use.', c: [range('n', 'Columns', 1, 6, 5, ''), range('w', 'Screen width', 280, 620, 420, 'px', 10)],
+    draw: v => `<div style="width:${v.w}px;max-width:none;justify-self:start;display:grid;grid-template-columns:repeat(${v.n},1fr);gap:12px;border:2px dashed #9db7e4;border-radius:14px;padding:12px;background:#fff">${Array.from({ length: 6 }, (_, i) => `<div style="background:#e2ecfd;border-radius:10px;padding:10px;font-size:14px;overflow:hidden"><b>Photo ${i + 1}</b><div style="height:44px;border-radius:6px;margin-top:6px;background:#1556c9${['', 'cc', '99'][i % 3]}"></div></div>`).join('')}</div>`,
+    test: v => { const w = Math.round((v.w - 28 - (v.n - 1) * 12) / v.n); return w < 120 ? [0, `Each card is ${w}px wide. Drop a column or widen the screen to reach 120px.`] : w > 330 ? [0, `Each card is ${w}px wide. There is room for another column.`] : [1, `Each card is ${w}px wide. Good fit.`]; } },
+  { t: 'Room for thumbs', b: 'A fingertip is much bigger than a mouse pointer. Make targets at least 44px tall and keep a gap so people hit the right one.', c: [range('a', 'Button height', 18, 64, 24), range('b', 'Gap', 0, 24, 2)],
+    draw: v => card(`<div style="display:grid;gap:${v.b}px">${['Reply', 'Forward', 'Delete'].map((x, i) => `<div style="height:${v.a}px;line-height:${v.a}px;border-radius:10px;text-align:center;font-weight:600;font-size:15px;background:${i === 2 ? '#fbe0e3' : '#e2ecfd'}">${x}</div>`).join('')}</div>`),
+    test: v => v.a < 44 ? [0, `${v.a}px is easy to miss. Go to 44px or more.`] : v.b < 8 ? [0, 'Big enough, but too close together. Leave 8px or more.'] : [1, 'Easy to hit without looking twice.'] },
+  { t: 'One main action', b: 'Colour is a pointer. If every button is bright, none of them stands out. Save the strong colour for the thing most people came to do.', c: [range('a', 'Bright buttons', 0, 4, 4, '')],
+    draw: v => card(`<h3 style="font-size:20px;margin-bottom:14px">Your booking</h3><div style="display:grid;gap:10px">${['Pay now', 'Change date', 'Add a guest', 'Cancel'].map((x, i) => `<span class="btn ${i < v.a ? '' : 'quiet'}" style="line-height:46px;text-align:center">${x}</span>`).join('')}</div>`),
+    test: v => v.a === 1 ? [1, 'One clear next step.'] : v.a ? [0, `${v.a} buttons are shouting. Leave one.`] : [0, 'Nothing stands out. Highlight one.'] },
+];
+const KEY = 'layout-notes', s = load(KEY, () => ({ at: 0, done: [] })); let v = {};
+const keep = () => save(KEY, s);
+function side() {
+  $('#nav').innerHTML = LESSONS.map((l, i) => `<li><button data-go="${i}" class="${s.done.includes(i) ? 'ok' : ''}" aria-current="${i === s.at}"><span>${s.done.includes(i) ? '✓' : i + 1}</span>${l.t}</button></li>`).join('');
+  $('#bar').style.setProperty('--p', s.done.length / LESSONS.length * 100 + '%'); $('#done').textContent = `${s.done.length} of ${LESSONS.length} done`;
+  $('#mark').textContent = s.done.includes(s.at) ? 'Mark as not done' : 'Mark as done'; $('#prev').disabled = !s.at; $('#next').disabled = s.at === LESSONS.length - 1;
+}
+function preview() {
+  const l = LESSONS[s.at]; $('#stage').innerHTML = l.draw(v); const [ok, msg] = l.test(v);
+  $('#say').className = 'say' + (ok ? ' ok' : ''); $('#say').innerHTML = `<b>${ok ? 'That works' : 'Not yet'}</b>${msg}`;
+  $$('#ctl output').forEach(o => { const c = l.c.find(c => c.k === o.htmlFor.value.slice(2)); o.textContent = v[c.k] + c.u; });
+}
+function open(i) {
+  s.at = i; keep(); const l = LESSONS[i]; v = Object.fromEntries(l.c.map(c => [c.k, c.v]));
+  $('#t').textContent = l.t; $('#b').textContent = l.b;
+  $('#ctl').innerHTML = l.c.map(c => c.o ? `<label for="c-${c.k}">${c.l}</label><select id="c-${c.k}">${c.o.map(x => `<option>${x}</option>`).join('')}</select>` : `<label for="c-${c.k}">${c.l}<output for="c-${c.k}"></output></label><input type="range" id="c-${c.k}" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.v}">`).join('');
+  side(); preview();
+}
+$('#ctl').addEventListener('input', e => { const k = e.target.id.slice(2); v[k] = e.target.type === 'range' ? +e.target.value : e.target.value; preview(); });
+$('#nav').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) open(+b.dataset.go); });
+$('#mark').onclick = () => { s.done = s.done.includes(s.at) ? s.done.filter(x => x !== s.at) : [...s.done, s.at]; keep(); side(); if (s.done.length === LESSONS.length) toast('All nine lessons done'); };
+$('#prev').onclick = () => open(s.at - 1); $('#next').onclick = () => open(s.at + 1);
+$('#reset').onclick = () => ask('Clear your progress and start over?', 'Start over', () => { s.done = []; open(0); });
+addEventListener('keydown', e => { if (e.target.closest('input,select,dialog')) return; if (e.key === 'ArrowRight' && s.at < LESSONS.length - 1) open(s.at + 1); if (e.key === 'ArrowLeft' && s.at) open(s.at - 1); });
+open(s.at);
+}
+</script>
+</body>
+</html>

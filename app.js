@@ -46,7 +46,7 @@ function render() {
   $$('[data-site]').forEach(e => e.textContent = tr(SITE[e.dataset.site]));
   $$('[data-ph]').forEach(e => e.placeholder = t(e.dataset.ph));
   $$('[data-label]').forEach(e => e.setAttribute('aria-label', t(e.dataset.label)));
-  $$('[data-stat]').forEach(e => e.textContent = SITE.stats[e.dataset.stat] + (e.dataset.suffix || ''));
+  $$('[data-stat]').forEach(e => e.textContent = SITE.stats[e.dataset.stat]);
   $$('[data-bio]').forEach(e => e.textContent = tr(SITE.bio[e.dataset.bio]));
   $$('[data-words]').forEach(e => { e.innerHTML = t(e.dataset.words).split(' ').map((w, i) => `<span class="w" style="--i:${i}"><span>${w}</span></span>`).join(' '); });
 
@@ -62,22 +62,25 @@ function render() {
 
 // ── Projects ──
 function drawGrid() {
-  $('#grid').innerHTML = SITE.projects.map((p, i) => filter !== 'all' && p.cat !== filter && !(filter === 'full' && p.cat === 'lead') && !(filter === 'lead' && p.badge === 'LEAD') ? '' :
+  $('#grid').innerHTML = SITE.projects.map((p, i) => filter !== 'all' && p.cat !== filter ? '' :
     `<article data-p="${i}"><button class="shot" data-open="${i}" aria-label="${p.title}, ${t('details')}">${cover(p)}<span>${t(p.cat)}</span><span>${p.date}</span></button><h3>${p.title}</h3><div class="acts"><button data-open="${i}">${t('details')}${icon('arrow-right')}</button>${demoLink(p)}</div></article>`).join('');
 }
-const demoLink = p => p.demo == null ? '' : p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener">${t('demo')}${icon('arrow-up-right')}</a>` : `<a href="#work" data-nodemo>${t('demo')}${icon('arrow-up-right')}</a>`;
+const demoLink = (p, cls = '') => p.demo ? `<a class="${cls}" href="${p.demo}" data-demo="${p.title}">${t('demo')}${icon('arrow-up-right')}</a>` : '';
 document.addEventListener('click', e => {
   const o = e.target.closest('[data-open]'); if (o) return openProject(+o.dataset.open);
-  if (e.target.closest('[data-nodemo]')) { e.preventDefault(); toast(t('noDemo')); }
+  const a = e.target.closest('[data-demo]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); dlg.close(); dlg.className = 'demo';
+  dlg.innerHTML = `<header><b id="dlg-title">${a.dataset.demo}</b>${self === top ? `<a href="${a.getAttribute('href')}" target="_blank" rel="noopener">${t('newTab')}</a>` : ''}<button class="x" aria-label="${t('close')}">${icon('x')}</button></header><iframe name="demo" title="${a.dataset.demo}" src="${a.getAttribute('href')}"></iframe>`; dlg.showModal();
 });
 
 const dlg = $('#dlg');
-function openDialog(html) { dlg.innerHTML = `<button class="x" aria-label="${t('close')}">${icon('x')}</button>` + html; wireLinks(dlg); dlg.showModal(); dlg.scrollTop = 0; }
+function openDialog(html) { dlg.className = ''; dlg.innerHTML = `<button class="x" aria-label="${t('close')}">${icon('x')}</button>` + html; wireLinks(dlg); dlg.showModal(); dlg.scrollTop = 0; }
+dlg.addEventListener('close', () => { if (!dlg.open) $('iframe', dlg)?.remove(); }); // stops the app that was running inside
 dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.x')) dlg.close(); });
 function openProject(i) {
   const p = SITE.projects[i];
   openDialog(`<div class="dhero">${cover(p)}${cover(p)}</div><div class="dbody"><small>${t(p.cat)}, ${p.date}</small><h3 id="dlg-title">${p.title}</h3><p>${tr(p.about)}</p><h4>${t('built')}</h4><ol>${p.built.map(b => `<li>${b}</li>`).join('')}</ol>
-    <aside><dl><dt>${t('fRole')}</dt><dd>${p.role}</dd><dt>${t('timeline')}</dt><dd>${p.date}</dd></dl><h4>${t('stack')}</h4><ul class="chips">${p.tech.map(n => `<li${tint(n)}>${icon(n)}${n}</li>`).join('')}</ul>${p.demo ? `<a class="solid" href="${p.demo}" target="_blank" rel="noopener">${t('demo')}${icon('arrow-up-right')}</a>` : ''}</aside></div>`);
+    <aside><dl><dt>${t('fRole')}</dt><dd>${p.role}</dd><dt>${t('timeline')}</dt><dd>${p.date}</dd></dl><h4>${t('stack')}</h4><ul class="chips">${p.tech.map(n => `<li${tint(n)}>${icon(n)}${n}</li>`).join('')}</ul>${demoLink(p, 'solid')}</aside></div>`);
 }
 
 // Hero stack. On wide screens the four cards fly into the first four grid slots as you scroll.
