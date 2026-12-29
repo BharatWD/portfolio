@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<title>bharat | Web Developer</title>
+<meta name="claude:search" content="Dark developer portfolio website for bharat. A visitor browses six sample projects, flips skills between cards and a spinning 3D globe, follows a snake down a career timeline and writes a message. Near-black page with yellow and blue glows, a hoodie mascot, a spark ring footer, a light theme and English or Hindi text.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400..600&family=Noto+Sans+Devanagari:wght@400..700&family=Plus+Jakarta+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header id="nav">
+  <a class="brand" href="#top"><span class="avatar" data-art="avatar"></span><b data-site="handle"></b></a>
+  <nav aria-label="Main">
+    <a href="#work" data-t="work"></a><a href="#skills" data-t="skills"></a><a href="#about" data-t="about"></a>
+  </nav>
+  <div class="tools">
+    <button id="mode" class="round" data-label="theme"><i data-i="moon"></i><i data-i="sun"></i></button>
+    <div class="seg small" id="lang"><button data-v="en" aria-pressed="true">EN</button><button data-v="hi" aria-pressed="false" lang="hi">हिं</button></div>
+    <a class="pill ghost" href="#contact" data-t="contact"></a>
+  </div>
+  <button id="dots" data-label="menu"><span></span><span></span><span></span></button>
+</header>
+
+<main id="top">
+  <section id="hero">
+    <div class="wrap hero">
+      <div class="copy">
+        <div id="holder" role="img" aria-label="Mascot holding a sign">
+          <div class="sign"><em></em><span data-t="open"></span></div>
+          <div data-art="hold"></div>
+        </div>
+        <h1><span class="soft" data-t="h1a"></span><span data-t="h1b"></span></h1>
+        <p class="kicker"><span data-t="roleUp"></span> · <span data-site="place" class="up"></span></p>
+        <p class="intro" data-t="intro"></p>
+        <div class="row">
+          <a class="cta" href="#contact"><i data-i="send"></i><span data-t="message"></span></a>
+          <a class="pill ghost big" id="cv" href="#"><i data-i="download"></i><span data-t="cv"></span></a>
+        </div>
+        <dl class="stats">
+          <div><dd data-stat="projects"></dd><dt data-t="shipped"></dt></div>
+          <div><dd data-stat="lead" data-suffix="×"></dd><dt data-t="leadTimes"></dt></div>
+          <div><dd class="live"><em></em><span data-site="now"></span></dd><dt data-t="interning"></dt></div>
+        </dl>
+      </div>
+      <button id="stack" data-label="nextCard"></button>
+    </div>
+    <div class="tech"><div><p data-t="tech"></p><div class="belt"><ul id="belt"></ul></div></div></div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="eyebrow"><b>01</b><span data-t="eWork"></span></p><h2 data-words="hWork"></h2></div>
+        <div class="seg" id="filter" role="group" aria-label="Filter projects">
+          <button data-v="all" aria-pressed="true" data-t="all"></button><button data-v="full" aria-pressed="false" data-t="full"></button><button data-v="front" aria-pressed="false" data-t="front"></button><button data-v="lead" aria-pressed="false" data-t="lead"></button>
+        </div>
+      </div>
+      <div id="grid"></div>
+      <p class="note" data-t="sample"></p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="eyebrow"><b>02</b><span data-t="eSkills"></span></p><h2 data-words="hSkills"></h2></div>
+        <div class="seg" id="view" role="group" aria-label="Skills view">
+          <button data-v="cards" aria-pressed="true"><i data-i="layout-grid"></i><span data-t="cards"></span></button><button data-v="globe" aria-pressed="false"><i data-i="volleyball"></i><span data-t="globe"></span></button>
+        </div>
+      </div>
+      <div id="cards"></div>
+      <div id="globe" hidden><div class="space"><canvas id="earth"></canvas><div id="orbit"></div></div><p data-t="hint"></p></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <p class="eyebrow"><b>03</b><span data-t="eAbout"></span></p>
+      <h2 class="big"><span class="soft" data-words="hAbout1"></span><span data-words="hAbout2"></span></h2>
+      <article id="profile">
+        <div class="photo">
+          <div id="photos"></div>
+          <span class="tag" data-t="dev"></span>
+          <span class="badges"><span data-art="flag"></span><span class="crest"><i data-i="leaf"></i></span></span>
+          <div class="bars" id="bars"></div>
+          <button class="view" id="viewProfile" data-t="view"></button>
+        </div>
+        <div class="facts">
+          <div class="who"><div><h3 data-site="handle"></h3><p><span data-t="role"></span>, <span data-site="place"></span></p></div>
+            <div class="social"><a data-href="linkedin" aria-label="LinkedIn"><i data-i="linkedin"></i></a><a data-href="telegram" aria-label="Telegram"><i data-i="telegram"></i></a><a data-href="mail" aria-label="Email"><i data-i="mail"></i></a></div></div>
+          <dl>
+            <div><dt data-t="fRole"></dt><dd data-t="role"></dd></div>
+            <div><dt data-t="fBased"></dt><dd><span class="mini" data-art="flag"></span><span data-site="place"></span></dd></div>
+            <div><dt data-t="fStage"></dt><dd><em class="dot"></em><span data-t="internAt"></span> <span data-site="now"></span> <span data-t="nowP"></span></dd></div>
+            <div><dt data-t="fEdu"></dt><dd class="two"><span data-site="school"></span><small data-site="schoolYears"></small></dd></div>
+            <div><dt data-t="shipped"></dt><dd><b class="num" data-count="projects"></b></dd></div>
+            <div><dt data-t="fAch"></dt><dd class="ach"><span style="--b:#e0a106"><b data-count="team"></b> × <span data-t="aTeam"></span></span><span style="--b:#2b6cb0"><b data-count="lead"></b> × <span data-t="aLead"></span></span><span style="--b:#159a3c"><b data-count="demos"></b> × <span data-t="aDemo"></span></span></dd></div>
+          </dl>
+        </div>
+        <ul id="strip"></ul>
+      </article>
+      <div class="bio"><p data-bio="0"></p><p data-bio="1"></p></div>
+      <div class="journey">
+        <div class="side"><div class="stick">
+          <h3 data-words="hJourney"></h3>
+          <div class="panel">
+            <p class="mile"><span data-t="miles"></span><code id="mile"></code></p>
+            <p class="pct" id="pct"></p><div class="bar"><i id="pctbar"></i></div>
+            <dl><div><dt data-t="now"></dt><dd><em class="dot"></em><b id="jNow"></b></dd></div><div><dt data-t="next"></dt><dd id="jNext"></dd></div></dl>
+          </div>
+        </div></div>
+        <div class="trail"><canvas id="snake" aria-hidden="true"></canvas><ol id="steps"></ol></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap narrow">
+    <div class="talk">
+      <div>
+        <p class="eyebrow"><b>04</b><span data-t="eContact"></span></p>
+        <h2 class="big lets"><span data-t="lets"></span> <span id="word" aria-live="off"></span> <span data-t="rest"></span></h2>
+        <hr>
+        <p class="lbl" data-t="email"></p>
+        <p class="mail"><a data-href="mail" data-site="email"></a><button id="copy"><i data-i="copy"></i><span data-t="copy"></span></button></p>
+        <div class="cols">
+          <div><p class="lbl" data-t="phone"></p><a data-href="tel" data-site="phone"></a></div>
+          <div><p class="lbl" data-t="links"></p><a data-href="linkedin">LinkedIn<i data-i="arrow-up-right"></i></a><a data-href="telegram">Telegram<i data-i="arrow-up-right"></i></a></div>
+        </div>
+      </div>
+      <div class="formbox">
+        <div class="waver" data-art="wave"></div>
+        <form id="form" novalidate>
+          <h3 data-t="form"></h3>
+          <label for="f-name" data-t="fName"></label><input id="f-name" name="name" autocomplete="name" data-ph="pName" aria-describedby="e-name"><p class="err" id="e-name"></p>
+          <label for="f-email" data-t="fEmail"></label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" aria-describedby="e-email"><p class="err" id="e-email"></p>
+          <label for="f-msg" data-t="fMsg"></label><textarea id="f-msg" name="message" rows="4" data-ph="pMsg" aria-describedby="e-msg"></textarea><p class="err" id="e-msg"></p>
+          <button class="submit"><span data-t="send"></span><i data-i="arrow-up-right"></i></button>
+          <p class="status" id="status" role="status"></p>
+        </form>
+      </div>
+    </div>
+    <div class="base">
+      <p>© <span data-site="year"></span> <span data-site="name"></span></p>
+      <div class="ring"><canvas id="ring" aria-hidden="true"></canvas><div><a data-href="linkedin" aria-label="LinkedIn"><i data-i="linkedin"></i></a><a data-href="telegram" aria-label="Telegram"><i data-i="telegram"></i></a><a data-href="mail" aria-label="Email"><i data-i="mail"></i></a></div></div>
+      <button id="jet" data-label="top" data-art="jet"></button>
+    </div>
+  </div>
+  <p class="ghostword" data-site="handle" aria-hidden="true"></p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title"></dialog>
+<div id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="icons.js"></script>
+<script src="earth.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
